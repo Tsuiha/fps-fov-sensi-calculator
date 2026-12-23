@@ -578,31 +578,17 @@ main.app-main {
   transition: all 0.15s ease;
 }
 
-.ad-link-booth {
-  background: #fc4d50;
+.ad-link-product {
+  background: #2563eb;
   color: #ffffff;
-  border: 1px solid #fc4d50;
-  box-shadow: 0 2px 6px rgba(252, 77, 80, 0.25);
+  border: 1px solid #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
 }
 
-.ad-link-booth:hover {
-  background: #e03b3e;
-  border-color: #e03b3e;
-  box-shadow: 0 0 10px rgba(252, 77, 80, 0.5);
-  transform: translateY(-1px);
-}
-
-.ad-link-cults {
-  background: #9333ea;
-  color: #ffffff;
-  border: 1px solid #9333ea;
-  box-shadow: 0 2px 6px rgba(147, 51, 234, 0.25);
-}
-
-.ad-link-cults:hover {
-  background: #7e22ce;
-  border-color: #7e22ce;
-  box-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
+.ad-link-product:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
   transform: translateY(-1px);
 }
 
