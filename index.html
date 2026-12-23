@@ -25,6 +25,7 @@
   
   <link rel="stylesheet" href="css/style.css?v=45">
   <link rel="stylesheet" href="css/docs.css?v=3">
+  <link rel="stylesheet" href="css/screenshot-analyzer.css?v=1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
@@ -51,6 +52,9 @@
       </button>
       <button class="nav-btn" data-tab="tab-sim-ads" id="navSimAdsBtn">
         <span>🔍</span> FOVシミュレーター (ADS)
+      </button>
+      <button class="nav-btn" data-tab="tab-screenshot-ads" id="navScreenshotAdsBtn">
+        <span>📷</span> スクショADS解析
       </button>
       <button class="nav-btn" data-tab="tab-valorant" id="navValorantBtn">
         <span>🎯</span> VALORANT
@@ -254,12 +258,8 @@
                   <span class="ad-widget-subtitle" style="font-size: 0.68rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; letter-spacing: 0.01em;">OP1 8K v2 MODマウス</span>
                 </div>
                 <div class="ad-widget-links" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                  <a href="https://tsuihajp.booth.pm/items/8790547" target="_blank" rel="noopener noreferrer" class="ad-link-btn ad-link-booth" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.70rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-decoration: none; background: #fc4d50; color: #ffffff; white-space: nowrap;" title="BOOTH で見る">
-                    <span>BOOTH</span>
-                    <span class="ad-link-arrow">↗</span>
-                  </a>
-                  <a href="https://cults3d.com/ja/dezain-korekushon/TsuihaJP/squeeze-op1" target="_blank" rel="noopener noreferrer" class="ad-link-btn ad-link-cults" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.70rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-decoration: none; background: #9333ea; color: #ffffff; white-space: nowrap;" title="Cults 3D で見る">
-                    <span>Cults 3D</span>
+                  <a href="https://tsuiha.github.io/works" target="_blank" rel="noopener noreferrer" class="ad-link-btn ad-link-product" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.70rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; text-decoration: none; background: #2563eb; color: #ffffff; white-space: nowrap;" title="Product Page で見る">
+                    <span>Product Page</span>
                     <span class="ad-link-arrow">↗</span>
                   </a>
                 </div>
@@ -514,7 +514,298 @@
       </div>
     </section>
 
+    <!-- ====================================================================
+         大タブ: スクショADS解析 (Screenshot ADS FOV Analyzer)
+         ==================================================================== -->
+    <section id="tab-screenshot-ads" class="tab-content">
+      <div class="sa-layout">
+        
+        <!-- 左サイドバー: 設定 & 操作 & 結果 -->
+        <aside class="sa-sidebar">
+          
+          <!-- カード 1: スクリーンショット読込 -->
+          <div class="sa-card">
+            <div class="sa-card-header">
+              <span class="sa-card-title">📷 スクショ読込</span>
+              <span class="sa-badge">完全ローカル解析 (安全)</span>
+            </div>
 
+            <!-- サンプル読込ボタン -->
+            <div class="sa-sample-row">
+              <button type="button" class="sa-sample-btn" id="saSampleSniperBtn" title="Apex 6倍スナイパーのサンプルスクショをロード">
+                🎯 Apex 6x スナイパー
+              </button>
+              <button type="button" class="sa-sample-btn" id="saSampleIronBtn" title="Apex 1x 等倍サイトのサンプルスクショをロード">
+                ⚡ Apex 等倍サイト
+              </button>
+            </div>
+
+            <!-- ドロップゾーン2分割 -->
+            <div class="sa-dropzones-grid">
+              <!-- 腰だめ (Hipfire) -->
+              <div class="sa-dropzone" id="saDropzoneHip" title="クリックまたはドラッグ＆ドロップで画像選択 (Ctrl+V貼り付け対応)">
+                <input type="file" id="saFileHip" accept="image/*" style="display: none;">
+                <div class="sa-dropzone-placeholder">
+                  <span class="sa-dropzone-icon">👥</span>
+                  <span class="sa-dropzone-label">腰だめ (Hip)</span>
+                  <span class="sa-dropzone-sub">ドロップ / 貼付</span>
+                </div>
+                <img id="saPreviewHip" class="sa-preview-img" style="display: none;" alt="Hipfire Preview">
+                <span id="saMetaHip" class="sa-preview-meta"></span>
+                <button type="button" class="sa-remove-img-btn" id="saRemoveHip" title="削除">✕</button>
+              </div>
+
+              <!-- 覗き込み (ADS) -->
+              <div class="sa-dropzone" id="saDropzoneAds" title="クリックまたはドラッグ＆ドロップで画像選択 (Ctrl+V貼り付け対応)">
+                <input type="file" id="saFileAds" accept="image/*" style="display: none;">
+                <div class="sa-dropzone-placeholder">
+                  <span class="sa-dropzone-icon">🔍</span>
+                  <span class="sa-dropzone-label">覗き込み (ADS)</span>
+                  <span class="sa-dropzone-sub">ドロップ / 貼付</span>
+                </div>
+                <img id="saPreviewAds" class="sa-preview-img" style="display: none;" alt="ADS Preview">
+                <span id="saMetaAds" class="sa-preview-meta"></span>
+                <button type="button" class="sa-remove-img-btn" id="saRemoveAds" title="削除">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- カード 2: 基準腰だめ設定 -->
+          <div class="sa-card">
+            <div class="sa-card-header">
+              <span class="sa-card-title">⚙️ 基準腰だめFOV</span>
+            </div>
+            <div class="sa-form-row">
+              <span class="sa-form-label">FOV方式</span>
+              <select id="saFovTypeSelect" class="sa-select-sm">
+                <option value="4:3_apex" selected>Apex設定値 (70-110)</option>
+                <option value="4:3">4:3 水平 (CS2, Source)</option>
+                <option value="16:9">16:9 水平 (Valorant, OW2)</option>
+                <option value="1:1">1:1 垂直 (BF, R6S)</option>
+              </select>
+            </div>
+            <div class="sa-form-row">
+              <span class="sa-form-label">設定FOV値</span>
+              <input type="number" id="saHipFovInput" class="sa-num-sm" min="1" max="180" step="0.1" value="104.0">
+            </div>
+          </div>
+
+          <!-- カード 3: ADS横幅縮小＆マッチング操作 (メインコントローラー) -->
+          <div class="sa-card">
+            <div class="sa-card-header">
+              <span class="sa-card-title">🔍 ADS横幅の縮小調整</span>
+              <span class="sa-badge" style="color: var(--cyan); border-color: rgba(0, 242, 254, 0.4);">Hipfire固定・ADS縮小</span>
+            </div>
+
+            <!-- ADS縮小横幅 & 倍率表示ボックス -->
+            <div class="sa-zoom-control-box">
+              <div class="sa-zoom-val-header">
+                <span class="sa-zoom-title">ADS横幅 (縮小後)</span>
+                <div class="sa-width-hero-wrap">
+                  <span class="sa-width-hero-val" id="saAdsWidthPx">-- px</span>
+                  <span class="sa-scale-pill" id="saAdsScalePct">--%</span>
+                </div>
+              </div>
+              <div class="sa-mag-sub-row">
+                <span>対応光学倍率: <strong id="saZoomHeroVal" style="color: var(--yellow);">1.000x</strong></span>
+                <span id="saMatchBadge" style="display: none; color: #22c55e; font-weight: 700;">🎯 完全一致 (MATCH)</span>
+              </div>
+
+              <!-- 横幅縮小スライダー -->
+              <input type="range" id="saZoomSlider" class="sa-slider" min="1.000" max="15.000" step="0.005" value="1.000" title="スライダーでADS側の横幅を縮小・拡大">
+
+              <!-- ピクセル単位の微調整ボタン -->
+              <div class="sa-form-label" style="margin-bottom: 3px; font-size: 0.72rem;">横幅ピクセル微調整:</div>
+              <div class="sa-fine-btn-row">
+                <button type="button" class="sa-fine-btn px-btn" data-px="-10">-10px</button>
+                <button type="button" class="sa-fine-btn px-btn" data-px="-1">-1px</button>
+                <button type="button" class="sa-fine-btn px-btn" data-px="1">+1px</button>
+                <button type="button" class="sa-fine-btn px-btn" data-px="10">+10px</button>
+              </div>
+
+              <!-- 倍率単位の微調整ボタン -->
+              <div class="sa-form-label" style="margin-bottom: 3px; font-size: 0.72rem;">倍率微調整:</div>
+              <div class="sa-fine-btn-row">
+                <button type="button" class="sa-fine-btn" data-delta="-0.1">-0.1x</button>
+                <button type="button" class="sa-fine-btn" data-delta="-0.01">-0.01x</button>
+                <button type="button" class="sa-fine-btn" data-delta="0.01">+0.01x</button>
+                <button type="button" class="sa-fine-btn" data-delta="0.1">+0.1x</button>
+              </div>
+            </div>
+
+            <!-- ブレンド表示モード -->
+            <div class="sa-form-label" style="margin-bottom: 4px;">比較表示モード</div>
+            <div class="sa-seg-group">
+              <button type="button" class="sa-seg-btn active" data-mode="window" title="ADSを縮小枠として表示し、内外の絵が繋がる点を見ます">枠線 (窓)</button>
+              <button type="button" class="sa-seg-btn" data-mode="difference" title="重なった部分が黒くなり、最も正確に合わせられます">差分</button>
+              <button type="button" class="sa-seg-btn" data-mode="overlay" title="半透明で重ね合わせます">半透明</button>
+              <button type="button" class="sa-seg-btn" data-mode="flicker" title="ADS枠を交互に点滅表示します">点滅</button>
+            </div>
+
+            <!-- 半透明時の透過率スライダー -->
+            <div class="sa-subcontrol-row" id="saOpacityRow" style="display: none;">
+              <span>透過率</span>
+              <input type="range" id="saOpacitySlider" min="0" max="100" value="60">
+              <span id="saOpacityVal" style="font-family: var(--font-mono); width: 35px; text-align: right;">60%</span>
+            </div>
+
+            <!-- 照準パン位置補正 -->
+            <div class="sa-pan-row">
+              <span>照準ズレ補正 (X, Y)</span>
+              <div class="sa-pan-inputs">
+                <input type="number" id="saPanX" class="sa-pan-input" value="0" step="1" title="Xオフセット">
+                <input type="number" id="saPanY" class="sa-pan-input" value="0" step="1" title="Yオフセット">
+                <button type="button" class="sa-reset-btn" id="saResetPanBtn" title="補正をリセット">0</button>
+              </div>
+            </div>
+
+            <!-- 注目点ピン情報行 -->
+            <div id="saPinInfoRow" style="display: none; margin-top: 8px; padding: 6px 8px; background: rgba(0,242,254,0.08); border-radius: 4px; font-size: 0.72rem; font-family: var(--font-mono); color: var(--cyan); border: 1px solid rgba(0,242,254,0.25); justify-content: space-between; align-items: center;">
+              <span>📍 注目点: <span id="saPinCoord">X:0, Y:0</span></span>
+              <button type="button" id="saClearPinBtn" style="background: transparent; border: none; color: #ff4d4f; cursor: pointer; font-size: 0.72rem;">✕ 解除</button>
+            </div>
+          </div>
+
+          <!-- カード 4: 解析結果 (Derived Results) -->
+          <div class="sa-card sa-results-card">
+            <div class="sa-card-header">
+              <span class="sa-card-title">📊 導出されたADS視野角</span>
+              <span class="sa-badge" id="saResMag" style="color: var(--yellow);">1.000x</span>
+            </div>
+
+            <div class="sa-res-grid">
+              <div class="sa-res-box">
+                <div class="sa-res-label">4:3 (Apex/CS)</div>
+                <div class="sa-res-val" id="saResFov43">--°</div>
+              </div>
+              <div class="sa-res-box">
+                <div class="sa-res-label">16:9 (Val/OW)</div>
+                <div class="sa-res-val" id="saResFov169">--°</div>
+              </div>
+              <div class="sa-res-box">
+                <div class="sa-res-label">垂直 (BF/R6S)</div>
+                <div class="sa-res-val" id="saResFovV">--°</div>
+              </div>
+            </div>
+
+            <!-- 推奨ADS感度倍率テーブル -->
+            <table class="sa-sens-table">
+              <thead>
+                <tr>
+                  <th>変換方式</th>
+                  <th>適合スタイル</th>
+                  <th style="text-align: right;">感度倍率</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MDV 0% (焦点距離比)</td>
+                  <td>画面中央・精密エイム</td>
+                  <td id="saResMd0">1.0000</td>
+                </tr>
+                <tr>
+                  <td>MDV 100% (4:3端マッチ)</td>
+                  <td>Apex Legends 公式標準</td>
+                  <td id="saResMd100">1.0000</td>
+                </tr>
+                <tr>
+                  <td>MDV 133% (16:9端マッチ)</td>
+                  <td>CS / BF 定番スタイル</td>
+                  <td id="saResMd133">1.0000</td>
+                </tr>
+                <tr>
+                  <td>MDV 178% (16:9横端)</td>
+                  <td>フリック・広角エイム</td>
+                  <td id="saResMd178">1.0000</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 計算機への転送ボタン -->
+            <button type="button" class="sa-transfer-btn" id="saTransferBtn">
+              <span>このADS FOVを感度計算機に転送</span>
+              <span>➔</span>
+            </button>
+          </div>
+
+          <!-- カード 5: アコーディオン解説 -->
+          <details class="sa-accordion">
+            <summary class="sa-accordion-summary">
+              <span>💡 測定のコツ ＆ 理論の解説</span>
+              <span>▼</span>
+            </summary>
+            <div class="sa-accordion-content">
+              <p><strong>① 遠景の目印を使う理由:</strong><br>
+              ゲームによってはADS時にカメラが数cm前進するため、近景は視差（ズレ）が生じます。遠くの鉄塔や建物の角など「無限遠」に近い目印ほど幾何学的に正確になります。</p>
+              <p style="margin-top: 6px;"><strong>② 差分モードで合わせるコツ:</strong><br>
+              2枚の画像が重なるとRGB値の差がゼロになり「真っ黒」になります。スライダーを動かし、目印の輪郭が消えて黒く沈み込むポイントがジャスト倍率です。</p>
+              <p style="margin-top: 6px;"><strong>③ 数学理論:</strong><br>
+              中心からのピクセル距離比 $M = x_{\text{ads}} / x_{\text{hip}}$ より、焦点距離比 $f_{\text{ads}} / f_{\text{hip}} = M$ となり、<code>tan(FOV_ads/2) = tan(FOV_hip/2) / M</code> から厳密に逆算されます。</p>
+            </div>
+          </details>
+
+        </aside>
+
+        <!-- 右メイン: インタラクティブ比較キャンバス -->
+        <main class="sa-viewport">
+          
+          <!-- ビューポートヘッダー -->
+          <div class="sa-viewport-header">
+            <div class="sa-viewport-info">
+              <span>解像度: <strong id="saViewportRes" style="color: var(--cyan);">未読込</strong></span>
+              <span>表示倍率: <strong id="saViewportScale">100%</strong></span>
+              <span class="sa-mode-indicator" id="saViewportModeBadge">差分 (Difference)</span>
+            </div>
+
+            <div class="sa-viewport-tools">
+              <button type="button" class="sa-tool-btn" id="saTogglePinBtn" title="画面をクリックして目印ピンを配置・確認">
+                <span>📍</span> 目印ピン
+              </button>
+              <button type="button" class="sa-tool-btn" id="saMeasure2ptBtn" title="2点クリックで倍率を自動算出">
+                <span>🎯</span> 2点測定
+              </button>
+              <button type="button" class="sa-tool-btn active" id="saToggleCrosshair" title="中心クロスヘアの表示切替">
+                <span>➕</span> 照準線
+              </button>
+              <button type="button" class="sa-tool-btn" id="saToggleLoupe" title="マウス位置を3倍拡大するルーペ">
+                <span>🔍</span> ルーペ
+              </button>
+              <button type="button" class="sa-tool-btn" id="saZoomOut" title="縮小">－</button>
+              <button type="button" class="sa-tool-btn" id="saZoomIn" title="拡大">＋</button>
+              <button type="button" class="sa-tool-btn" id="saResetView" title="全体表示にリセット">全体表示</button>
+            </div>
+          </div>
+
+          <!-- キャンバスステージ -->
+          <div class="sa-canvas-stage" id="saCanvasStage">
+            <canvas id="saCanvas" class="sa-main-canvas"></canvas>
+
+            <!-- スプリット仕切り線 (Splitモード時のみ表示) -->
+            <div class="sa-split-divider" id="saSplitDivider">
+              <div class="sa-split-handle" id="saSplitHandle">◀▶</div>
+            </div>
+
+            <!-- ルーペ拡大鏡 -->
+            <div class="sa-loupe" id="saLoupe">
+              <canvas id="saLoupeCanvas" class="sa-loupe-canvas" width="160" height="160"></canvas>
+              <div class="sa-loupe-crosshair"></div>
+            </div>
+
+            <!-- 未読込時のプレースホルダー -->
+            <div class="sa-empty-state" id="saEmptyState">
+              <div class="sa-empty-icon">📷</div>
+              <div class="sa-empty-title">スクリーンショットを読み込んでください</div>
+              <div class="sa-empty-desc">
+                左側のパネルから「腰だめ(Hipfire)」と「覗き込み(ADS)」の画像をドロップするか、<br>
+                左上の <strong>[Apexサンプル]</strong> ボタンをクリックして即座にお試しいただけます。
+              </div>
+            </div>
+          </div>
+
+        </main>
+
+      </div>
+    </section>
 
     <!-- ====================================================================
          大タブ: VALORANT専用 最適化計算機 (100vh ノースクロール 左右50:50分割)
@@ -1963,6 +2254,6 @@
 
   </main>
 
-  <script type="module" src="js/app.js?v=35"></script>
+  <script type="module" src="js/app.js?v=36"></script>
 </body>
 </html>
